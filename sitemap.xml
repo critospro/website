@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://critospro.com/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://critospro.com/media/photos/stone-rest.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/orange-shadow.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/the-livingrooms.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/soft-grain.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/maasai-vista.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/passing-by.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/dune-watch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/g-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/city-pause.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/ol-doinyo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/neon-shell.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-3.jpg</image:loc></image:image>
+  </url>
+</urlset>
