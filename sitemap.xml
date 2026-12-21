@@ -1,21 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://critospro.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image><image:loc>https://critospro.com/media/photos/stone-rest.jpg</image:loc></image:image>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://critospro.com/media/photos/orange-shadow.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/maasai-vista.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/sanaa.jpg</video:thumbnail_loc><video:title>Sanaa</video:title><video:description>Sanaa — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/sanaa.mp4</video:content_loc></video:video>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/stone-rest.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/neon-shell.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/passing-by.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/the-livingrooms.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/just-fit-store.jpg</video:thumbnail_loc><video:title>Just Fit Store</video:title><video:description>Just Fit Store — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/just-fit-store.mp4</video:content_loc></video:video>
+    <image:image><image:loc>https://critospro.com/media/photos/dune-watch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/g-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/soft-grain.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/ol-doinyo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-2.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/aromatic-atelier.jpg</video:thumbnail_loc><video:title>Aromatic Atelier</video:title><video:description>Aromatic Atelier — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/aromatic-atelier.mp4</video:content_loc></video:video>
+    <image:image><image:loc>https://critospro.com/media/photos/city-pause.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-7.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://critospro.com/editorial/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://critospro.com/media/photos/orange-shadow.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/stone-rest.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/the-livingrooms.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/soft-grain.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://critospro.com/stories-people/</loc>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://critospro.com/media/photos/maasai-vista.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/passing-by.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/dune-watch.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/g-09.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/city-pause.jpg</image:loc></image:image>
-    <image:image><image:loc>https://critospro.com/media/photos/ol-doinyo.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://critospro.com/films/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/sanaa.jpg</video:thumbnail_loc><video:title>Sanaa</video:title><video:description>Sanaa — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/sanaa.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/just-fit-store.jpg</video:thumbnail_loc><video:title>Just Fit Store</video:title><video:description>Just Fit Store — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/just-fit-store.mp4</video:content_loc></video:video>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/aromatic-atelier.jpg</video:thumbnail_loc><video:title>Aromatic Atelier</video:title><video:description>Aromatic Atelier — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/aromatic-atelier.mp4</video:content_loc></video:video>
+  </url>
+  <url>
+    <loc>https://critospro.com/prints/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://critospro.com/media/photos/orange-shadow.jpg</image:loc></image:image>
     <image:image><image:loc>https://critospro.com/media/photos/neon-shell.jpg</image:loc></image:image>
-    <image:image><image:loc>https://critospro.com/media/photos/interiors-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/the-livingrooms.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://critospro.com/interior/</loc>
+    <lastmod>2026-12-21</lastmod>
     <image:image><image:loc>https://critospro.com/media/photos/interiors-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-7.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://critospro.com/all/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://critospro.com/media/photos/orange-shadow.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/maasai-vista.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/sanaa.jpg</video:thumbnail_loc><video:title>Sanaa</video:title><video:description>Sanaa — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/sanaa.mp4</video:content_loc></video:video>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/stone-rest.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/neon-shell.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/passing-by.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/the-livingrooms.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/just-fit-store.jpg</video:thumbnail_loc><video:title>Just Fit Store</video:title><video:description>Just Fit Store — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/just-fit-store.mp4</video:content_loc></video:video>
+    <image:image><image:loc>https://critospro.com/media/photos/dune-watch.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/g-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/soft-grain.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/ol-doinyo.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-2.jpg</image:loc></image:image>
+    <video:video><video:thumbnail_loc>https://critospro.com/media/posters/aromatic-atelier.jpg</video:thumbnail_loc><video:title>Aromatic Atelier</video:title><video:description>Aromatic Atelier — a film by Critos, filmmaker in Nairobi, Kenya.</video:description><video:content_loc>https://critospro.com/media/videos/aromatic-atelier.mp4</video:content_loc></video:video>
+    <image:image><image:loc>https://critospro.com/media/photos/city-pause.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://critospro.com/media/photos/interiors-7.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://critospro.com/about/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
