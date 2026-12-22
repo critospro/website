@@ -88,11 +88,11 @@ img,video{display:block}
 #vw button:hover{color:var(--ink)}
 #vw button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 body.series #hint{display:none}
-#ed{position:fixed;inset:0;z-index:6;overflow-y:auto;overflow-x:clip;background:var(--paper);display:none;padding:calc(var(--pad) + 84px) clamp(16px,6vw,120px) calc(var(--pad) + 120px);overscroll-behavior:contain;transition:opacity .5s ease}
+#ed{position:fixed;inset:0;z-index:6;overflow-y:auto;overflow-x:clip;background:var(--paper);display:none;padding:calc(var(--pad) + 84px) var(--pad) calc(var(--pad) + 120px);overscroll-behavior:contain;transition:opacity .5s ease}
 #ed.on{display:block}
 #ed.leave{opacity:0}
 body.v-ed #world,body.v-ed #pos{visibility:hidden}
-.ed-in{max-width:1180px;margin:0 auto}
+.ed-in{width:100%}
 .ed-h{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-bottom:clamp(64px,12vh,130px);transition:opacity .7s ease .15s}
 .ed-h span:nth-child(2){text-align:center}.ed-h span:nth-child(3){text-align:right}
 .ed-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
@@ -536,14 +536,14 @@ let VIEW="random",busy=false,edCols=0;try{if(localStorage.getItem("cp-view")==="
 const ed=$("#ed"),edIn=$("#edIn");
 const edRender=()=>{
   if(!S||S.shop)return;
-  const mob=innerWidth<=700,cols=mob?2:3;edCols=cols;
+  const vw0=innerWidth,mob=vw0<=700,cols=mob?2:vw0<1100?3:vw0<1500?4:vw0<2000?5:6;edCols=cols;
   edIn.innerHTML=`<header class="ed-h"><span>${esc(S.name||"All works")}</span><span>Nairobi, Kenya</span><span>Twenty26</span></header><div class="ed-g" id="edG"></div>`;
-  const g=$("#edG"),cw=g.clientWidth/cols,k=mob?.8:.64;
-  g.style.rowGap=Math.round(cw*(mob?.34:.4))+"px";
+  const g=$("#edG");g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;const cw=g.clientWidth/cols,k=mob?.8:.64;
+  g.style.rowGap=Math.round(Math.min(cw*(mob?.34:.36),innerHeight*.16))+"px";
   let sd=11+vis.length;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   g.innerHTML=vis.map((idx,j)=>{const it=items[idx],r=it.w/it.h;let w,h;if(r>=1){w=cw*k;h=w/r}else{h=cw*k/1.5*1.38;w=h*r}
-    const jx=(rnd()-.5)*cw*.09,jy=rnd()*cw*.05;
-    return `<figure class="ef" data-i="${idx}"><div class="bx" style="width:${w.toFixed(1)}px;transform:translate(${jx.toFixed(1)}px,${jy.toFixed(1)}px)"><button type="button" class="im" style="height:${h.toFixed(1)}px" aria-label="Expand ${esc(it.t)}"><img src="${it.th}" alt="${esc(altOf(it))}" loading="${j<9?"eager":"lazy"}" decoding="async" width="${it.w}" height="${it.h}">${it.video?'<span class="play">▶</span>':""}</button><span class="no">(${pad(j+1)})<em>${esc(it.t)}</em></span></div></figure>`}).join("");
+    const c=j%cols,f=cols>1?c/(cols-1):.5,ml=(cw-w)*f+(c>0&&c<cols-1?(rnd()-.5)*cw*.06:0),jy=rnd()*cw*.05;
+    return `<figure class="ef" data-i="${idx}" style="justify-content:flex-start"><div class="bx" style="width:${w.toFixed(1)}px;margin-left:${ml.toFixed(1)}px;transform:translateY(${jy.toFixed(1)}px)"><button type="button" class="im" style="height:${h.toFixed(1)}px" aria-label="Expand ${esc(it.t)}"><img src="${it.th}" alt="${esc(altOf(it))}" loading="${j<9?"eager":"lazy"}" decoding="async" width="${it.w}" height="${it.h}">${it.video?'<span class="play">▶</span>':""}</button><span class="no">(${pad(j+1)})<em>${esc(it.t)}</em></span></div></figure>`}).join("");
 };
 const canvasRect=i=>{const p=pos[i];return {x:mod(p.x+cx+M,W)-M,y:mod(p.y+cy+M,H)-M,w:p.w,h:p.h}};
 const edRects=()=>{const o={};ed.querySelectorAll(".ef").forEach(f=>{const r=f.querySelector(".im").getBoundingClientRect();o[f.dataset.i]={x:r.left,y:r.top,w:r.width,h:r.height}});return o};
