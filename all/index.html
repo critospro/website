@@ -72,12 +72,12 @@ img,video{display:block}
 <header class="bar top">
   <div><a id="home" data-go="" href="/">Critos / Visual artist</a></div>
   <div class="c" id="mid">Based in Nairobi (Kenya)</div>
-  <div class="r"><button type="button" class="burger" data-menu="about" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  <div class="r"><span id="vw" role="group" aria-label="Preview mode" hidden><span class="vl">Preview mode:</span><button type="button" data-v="random" aria-pressed="true">Standard</button><i>/</i><button type="button" data-v="editorial" aria-pressed="false">Editorial</button></span><button type="button" class="burger" data-menu="about" aria-label="Menu"><i></i><i></i><i></i></button></div>
 </header>
 <div class="bar bot">
   <div>All works shot on film / ©26'</div>
   <div class="c" id="pos" aria-hidden="true"></div>
-  <div class="r"><span id="hint">Scroll or drag to view more</span><span id="vw" role="group" aria-label="View style" hidden><button type="button" data-v="random" aria-pressed="true">Random</button><i>/</i><button type="button" data-v="editorial" aria-pressed="false">Editorial</button></span></div>
+  <div class="r"><span id="hint">Scroll or drag to view more</span></div>
 </div>
 
 <style>
@@ -86,7 +86,8 @@ img,video{display:block}
 #vw button{color:var(--dim);min-height:24px;padding:0;transition:color .25s}
 #vw button:hover{color:var(--ink)}
 #vw button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-body.series #hint{display:none}
+#vw .vl{color:var(--dim);margin-right:2px}
+@media(max-width:700px){#vw{display:none!important}}
 body.series{touch-action:pan-y}#world{touch-action:none}
 #ed{position:fixed;inset:0;z-index:6;overflow-y:auto;overflow-x:clip;background:var(--paper);display:none;padding:calc(var(--pad) + 84px) var(--pad) calc(var(--pad) + 120px);overscroll-behavior:contain;transition:opacity .5s ease}
 #ed.on{display:block}
@@ -539,7 +540,9 @@ addEventListener("resize",layout);
 
 
 /* editorial view — a contact-sheet page, like a photo zine */
-let VIEW="random",busy=false,edCols=0,edC=null;try{if(localStorage.getItem("cp-view")==="editorial")VIEW="editorial"}catch(e){}
+let VIEW="random",PREF="random",busy=false,edCols=0,edC=null;try{if(localStorage.getItem("cp-view")==="editorial")PREF="editorial"}catch(e){}
+const isMob=()=>innerWidth<=700;
+const effV=()=>isMob()?"editorial":PREF;
 const ed=$("#ed"),edIn=$("#edIn");
 const edRender=()=>{
   if(!S||S.shop)return;
@@ -567,10 +570,11 @@ const flip=(from,to,done,dur=1100,stg=32,ease="cubic-bezier(.72,0,.18,1)")=>{
 };
 const setView=(v,anim)=>{
   if(busy)return;
-  const was=VIEW;VIEW=v;try{localStorage.setItem("cp-view",v)}catch(e){}
+  const was=VIEW;VIEW=v;
   document.querySelectorAll("#vw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
   const series=S&&!S.shop,move=anim&&was!==v&&!RM;
   if(!series){document.body.classList.remove("v-ed","arr");ed.classList.remove("on","arr","leave");return}
+  $("#hint").textContent=v==="editorial"?(matchMedia("(hover:none)").matches?"Pinch to zoom":"Scroll to view more"):"Scroll or drag to view more";
   if(v==="editorial"){
     const from={};if(move)vis.forEach(i=>from[i]=canvasRect(i));
     document.body.classList.add("v-ed");ed.classList.remove("leave");ed.classList.add("on");ed.scrollTop=0;edRender();
@@ -584,11 +588,11 @@ const setView=(v,anim)=>{
     }else{document.body.classList.remove("v-ed");ed.classList.remove("on","arr","leave")}
   }
 };
-$("#vw").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==VIEW)setView(b.dataset.v,true)});
+$("#vw").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||b.dataset.v===VIEW||busy)return;PREF=b.dataset.v;try{localStorage.setItem("cp-view",PREF)}catch(er){}setView(PREF,true)});
 ed.addEventListener("click",e=>{const b=e.target.closest(".im");if(!b||busy)return;nav=vis;open($("#ex"));show(vis.indexOf(+b.closest(".ef").dataset.i))});
 ed.addEventListener("pointerover",e=>{const on=!!e.target.closest(".im");cur.classList.toggle("on",on);curT.textContent="Expand +"});
 ed.addEventListener("pointerleave",()=>cur.classList.remove("on"));
-let edT=0,edMob=innerWidth<=700;addEventListener("resize",()=>{clearTimeout(edT);edT=setTimeout(()=>{if((innerWidth<=700)!==edMob){edMob=innerWidth<=700;edC=null}if(ed.classList.contains("on")&&!busy){const y=ed.scrollTop;edRender();ed.scrollTop=y}},120)});
+let edT=0,edMob=innerWidth<=700;addEventListener("resize",()=>{clearTimeout(edT);edT=setTimeout(()=>{if((innerWidth<=700)!==edMob){edMob=innerWidth<=700;edC=null;if(S&&!S.shop&&effV()!==VIEW){setView(effV());return}}if(ed.classList.contains("on")&&!busy){const y=ed.scrollTop;edRender();ed.scrollTop=y}},120)});
 
 /* pinch to zoom: two fingers (or ctrl + scroll on a trackpad) resize the photos, then they glide into a new arrangement */
 const zTip=(()=>{let shown=false;try{shown=!!localStorage.getItem("cp-pinch")}catch(e){}
@@ -730,8 +734,7 @@ const route=()=>{
   vx=vy=0;
   els.forEach(e=>e.classList.remove("in"));
   vis.forEach((idx,j)=>{const e=els[idx],im=e.querySelector("img");im.loading="eager";const on=()=>setTimeout(()=>e.classList.add("in"),j*55);im.complete?on():(im.addEventListener("load",on,{once:true}),im.addEventListener("error",on,{once:true}))});
-  setView(VIEW);
-  setTimeout(zTip,900);
+  setView(effV());
 };
 if(PATH)addEventListener("popstate",route);else addEventListener("hashchange",route);
 
