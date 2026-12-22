@@ -335,7 +335,7 @@ img,video{display:block}
 {
 const P=(k,t,c,y,l,w,h)=>({k,t,c,y,l,w,h,src:`media/photos/${k}.jpg`,md:`media/md/${k}.jpg`,th:`media/thumbs/${k}.jpg`});
 const V=(k,t,y)=>({k,t,c:"Film",y,l:"",w:1280,h:720,video:`media/videos/${k}.mp4`,th:`media/posters/${k}.jpg`});
-const D={"orange-shadow":"Shadow play on an orange wall","the-livingrooms":"Portrait against orange and green","stone-rest":"Tulle and stone, a quiet pause","g-09":"Outside shop G-09","soft-grain":"Grain, light and contemplation","maasai-vista":"A Maasai elder above the rift valley","passing-by":"A cyclist captured mid-motion","dune-watch":"Solitary figure on a dune","ol-doinyo":"Ol Doinyo Lengai under open sky","neon-shell":"A neon-lit canopy at dusk","city-pause":"A moment of stillness in the crowd","poolside-01":"Umbrellas, loungers and friends around the pool, seen from above","poolside-02":"A couple under a red fringed umbrella across the pool","poolside-03":"A champagne flute over a red café table","poolside-04":"Tortoiseshell sunglasses and a gold earring in afternoon sun","poolside-05":"Two friends talking over a clear pool float","poolside-06":"A champagne bucket between red and white loungers","poolside-07":"A raised glass from the lounger","poolside-08":"Gold earring and polka dots against a red table","poolside-09":"A toast at the red table"};
+const D={"orange-shadow":"Shadow play on an orange wall","the-livingrooms":"Portrait against orange and green","stone-rest":"Tulle and stone, a quiet pause","g-09":"Outside shop G-09","soft-grain":"Grain, light and contemplation","maasai-vista":"A Maasai elder above the rift valley","passing-by":"A cyclist captured mid-motion","dune-watch":"Solitary figure on a dune","ol-doinyo":"Ol Doinyo Lengai under open sky","neon-shell":"A neon-lit canopy at dusk","city-pause":"A moment of stillness in the crowd","poolside-01":"Umbrellas, loungers and friends around the pool, seen from above","poolside-03":"A champagne flute over a red café table","poolside-04":"Tortoiseshell sunglasses and a gold earring in afternoon sun","poolside-06":"A champagne bucket between red and white loungers","poolside-07":"A raised glass from the lounger","poolside-09":"A toast at the red table"};
 const items=[
  P("orange-shadow","Orange Shadow","Editorial","24","KE",2000,1333),
  P("maasai-vista","Maasai Vista","Stories + People","23","TZ",2000,1333),
@@ -359,14 +359,11 @@ const items=[
  P("interiors-5","Interior (05)","Interior","—","",1550,1920),
  P("interiors-7","Interior (07)","Interior","—","",1550,1920),
  P("poolside-01","Poolside (01)","Stories + People","—","",2576,1934),
- P("poolside-02","Poolside (02)","Stories + People","—","",1934,2576),
- P("poolside-03","Poolside (03)","Stories + People","—","",1934,2576),
- P("poolside-04","Poolside (04)","Stories + People","—","",1934,2576),
- P("poolside-05","Poolside (05)","Stories + People","—","",2576,1934),
- P("poolside-06","Poolside (06)","Stories + People","—","",2576,1932),
- P("poolside-07","Poolside (07)","Stories + People","—","",2576,1934),
- P("poolside-08","Poolside (08)","Stories + People","—","",2576,1934),
- P("poolside-09","Poolside (09)","Stories + People","—","",1934,2576)
+ P("poolside-03","Poolside (02)","Stories + People","—","",1934,2576),
+ P("poolside-04","Poolside (03)","Stories + People","—","",1934,2576),
+ P("poolside-06","Poolside (04)","Stories + People","—","",2576,1932),
+ P("poolside-07","Poolside (05)","Stories + People","—","",2576,1934),
+ P("poolside-09","Poolside (06)","Stories + People","—","",1934,2576)
 ];
 items.forEach(it=>it.d=D[it.k]||(it.video?"Motion piece":"Interior study"));
 const LOCN={KE:"Kenya",TZ:"Tanzania",IT:"Italy"};
