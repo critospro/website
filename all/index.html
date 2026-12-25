@@ -281,7 +281,7 @@ body.arr .it .im{visibility:hidden}body.arr .it .cap{opacity:0;transition:none}
 <section id="ed" aria-label="Editorial view" tabindex="-1"><div class="ed-in" id="edIn"></div></section>
 
 <style>
-#grain{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
+#grain{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
 </style>
 <canvas id="grain" aria-hidden="true"></canvas>
 <div id="cur" aria-hidden="true"><span id="curT">Expand +</span></div>
@@ -795,15 +795,17 @@ fixLinks();
 route();
 }
 
-/* live film grain: fresh noise each frame at random offsets, so it never loops */
+/* live film grain, Kolder-style: dense, neutral, one sharp speck per screen pixel, low contrast, flickering at 24 fps.
+   Each pixel is a grey between mid and white at low alpha, so white paper gets a fine texture and photos get real grain. */
 {
-  const c=document.getElementById("grain"),g=c.getContext("2d"),T=180,tiles=[];
-  for(let t=0;t<3;t++){const o=document.createElement("canvas");o.width=o.height=T;const x=o.getContext("2d"),d=x.createImageData(T,T);
-    for(let i=0;i<d.data.length;i+=4){const v=120+Math.random()*135|0;d.data[i]=v;d.data[i+1]=v-4;d.data[i+2]=v-8;d.data[i+3]=Math.random()<.5?0:Math.random()*90|0}
+  const c=document.getElementById("grain"),g=c.getContext("2d"),T=256,N=4,tiles=[],A=40;
+  for(let t=0;t<N;t++){const o=document.createElement("canvas");o.width=o.height=T;const x=o.getContext("2d"),d=x.createImageData(T,T);
+    for(let i=0;i<d.data.length;i+=4){const r=(Math.random()+Math.random()+Math.random())/3,v=110+r*145|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=A}
     x.putImageData(d,0,0);tiles.push(g.createPattern(o,"repeat"))}
-  const fit=()=>{const k=1/Math.min(1.5,devicePixelRatio||1);c.width=Math.ceil(innerWidth*k);c.height=Math.ceil(innerHeight*k)};
+  const fit=()=>{c.width=innerWidth;c.height=innerHeight};
   fit();addEventListener("resize",fit);
-  const draw=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);const rx=Math.random()*T|0,ry=Math.random()*T|0;g.setTransform(1,0,0,1,rx,ry);g.fillStyle=tiles[Math.random()*3|0];g.fillRect(-rx,-ry,c.width,c.height)};
+  let k=0;
+  const draw=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);const rx=Math.random()*T|0,ry=Math.random()*T|0;k=(k+1+(Math.random()*(N-1)|0))%N;g.setTransform(1,0,0,1,rx,ry);g.fillStyle=tiles[k];g.fillRect(-rx,-ry,c.width,c.height)};
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)draw();
   else{let last=0;const loop=t=>{if(t-last>41){draw();last=t}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
